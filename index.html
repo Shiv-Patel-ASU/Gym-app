@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLog Voice — Workout & Nutrition Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>FitLog Voice</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="workouts">Workouts</button>
+      <button class="tab-btn" data-tab="progress">Progress</button>
+      <button class="tab-btn" data-tab="nutrition">Nutrition</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Workouts Tab -->
+    <section id="workouts" class="tab active">
+      <div class="panel">
+        <h2>Add Workout</h2>
+        <div class="row">
+          <label>Date
+            <input type="date" id="wo-date">
+          </label>
+          <label>Exercise
+            <input type="text" id="wo-exercise" placeholder="e.g., Bench Press">
+          </label>
+          <label>Sets × Reps × Weight
+            <input type="text" id="wo-srw" placeholder="e.g., 3x5x135 (lbs) or 3x8 bodyweight">
+          </label>
+          <label>Notes
+            <input type="text" id="wo-notes" placeholder="optional notes">
+          </label>
+          <button id="add-wo">Add</button>
+        </div>
+
+        <div class="voice-box">
+          <button id="voice-btn" title="Voice log">
+            🎙️ Log by voice
+          </button>
+          <div id="voice-status" class="muted">Say things like:
+            <em>“bench press 3 sets of 5 at 135”</em> or
+            <em>“squats 5x5 225”</em> or
+            <em>“ran 2 miles in 18 minutes”</em>.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Today’s Suggestions</h2>
+        <div id="suggestions"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Recent Workouts</h2>
+        <div id="wo-list"></div>
+      </div>
+    </section>
+
+    <!-- Progress Tab -->
+    <section id="progress" class="tab">
+      <div class="panel">
+        <h2>Per-Exercise 1RM Estimate</h2>
+        <div class="row">
+          <label>Exercise
+            <input type="text" id="prog-ex" placeholder="e.g., Squat">
+          </label>
+          <button id="plot-1rm">Plot</button>
+        </div>
+        <canvas id="chart-1rm" height="120"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Weekly Volume (All Exercises)</h2>
+        <canvas id="chart-volume" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- Nutrition Tab -->
+    <section id="nutrition" class="tab">
+      <div class="panel">
+        <h2>Add Daily Nutrition</h2>
+        <div class="row">
+          <label>Date
+            <input type="date" id="nu-date">
+          </label>
+          <label>Calories
+            <input type="number" id="nu-calories" placeholder="kcal">
+          </label>
+          <label>Protein (g)
+            <input type="number" id="nu-protein" placeholder="g">
+          </label>
+          <label>Carbs (g)
+            <input type="number" id="nu-carbs" placeholder="g">
+          </label>
+          <label>Fat (g)
+            <input type="number" id="nu-fat" placeholder="g">
+          </label>
+          <button id="add-nu">Add</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Calories Over Time</h2>
+        <canvas id="chart-calories" height="120"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>Macro Breakdown</h2>
+        <canvas id="chart-macros" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="settings" class="tab">
+      <div class="panel">
+        <h2>Exercise Catalog & Goals</h2>
+        <p class="muted">Edit your catalog to power voice parsing & suggestions.</p>
+        <textarea id="catalog" rows="12" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="save-catalog">Save Catalog</button>
+          <button id="reset-catalog" class="danger">Reset to Defaults</button>
+        </div>
+      </div>
+
+      <div class="panel danger-zone">
+        <h2>Danger Zone</h2>
+        <button id="export-data">Export Data (JSON)</button>
+        <input type="file" id="import-file" accept="application/json" />
+        <button id="import-data">Import Data</button>
+        <button id="wipe-all" class="danger">Wipe All Local Data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Local-first. Your data is stored in your browser.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
